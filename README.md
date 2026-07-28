@@ -40,6 +40,8 @@ vAutoBackup is a Rhino 8 and Rhino 9 plug-in for verified periodic and one-shot 
 
 Available log levels are `Errors`, `Info`, and `Verbose`. Settings changed through `vAutoBackupOptions` are saved immediately.
 
+During every build, missing default properties are merged into the existing config in each framework output. Existing values and configured entries are never replaced.
+
 ## Build
 
 From the repository folder:
@@ -55,7 +57,9 @@ The default Release build does not require Git and never commits or pushes. Main
 The Release plug-ins are:
 
 - `bin/Release/net7.0-windows/vAutoBackup.dll` for Rhino 8
-- `bin/Release/net10.0-windows/vAutoBackup.dll` for Rhino 9 Load it with Rhino's Plug-in Manager and keep `vAutoBackup.config.json` beside the DLL when deploying custom defaults.
+- `bin/Release/net10.0-windows/vAutoBackup.dll` for Rhino 9
+
+Load it with Rhino's Plug-in Manager and keep `vAutoBackup.config.json` beside the DLL when deploying custom defaults.
 
 Runtime diagnostics are written to `vAutoBackup.log` beside the loaded DLL. The file is cleared at startup and begins with the Rhino and plug-in versions.
 
